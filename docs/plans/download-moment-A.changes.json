@@ -1,0 +1,5 @@
+[
+ {"n":1,"title":"Download button and facts unchanged","detail":"Same button, version, size and 'one file, no installer · free' line."},
+ {"n":2,"title":"'Then:' card after the click","detail":"Clicking Download reveals a three-step card under the button: open it from Downloads, SmartScreen More info then Run anyway, PowerMon opens. 200 ms ease-out, none under reduced motion."},
+ {"n":3,"title":"Small SmartScreen drawing","detail":"An HTML/CSS drawing of the SmartScreen bar marks where 'More info' is. Requirements keeps its note."}
+]

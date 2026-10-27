@@ -1,0 +1,5 @@
+[
+ {"n":4,"title":"Warning line under the download facts","detail":"One amber line in the page's warn tokens directly under the version line, always visible, no script."},
+ {"n":5,"title":"Line names the two clicks","detail":"'Not code-signed yet: if Windows warns you, select More info then Run anyway.' The longer Requirements note stays."},
+ {"n":6,"title":"SHA-256 check as a closed disclosure by the button","detail":"'Check the download (SHA-256)' opens the PowerShell line and the hash; the Requirements copy of it is removed to avoid two."}
+]

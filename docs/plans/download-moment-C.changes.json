@@ -1,0 +1,5 @@
+[
+ {"n":7,"title":"Phone hero says it is for the laptop","detail":"Below 820 px: 'PowerMon runs on a Windows 11 laptop. Open this page there to download it.'"},
+ {"n":8,"title":"Primary button copies the link","detail":"'Copy link for my PC' copies the page URL (Web Share where available), with the URL shown beside it."},
+ {"n":9,"title":"'Download anyway' kept as a small link","detail":"On desktop the hero behaves as variation A."}
+]
