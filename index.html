@@ -103,6 +103,23 @@
 
   footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--subtle); font-size: 14px; }
 
+  /* The download moment: the steps after the click, and the phone's copy-link. */
+  .then { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; max-width: 34em; }
+  .then.in { animation: then-in 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes then-in { from { transform: translateY(-6px); } to { transform: none; } }
+  .then-head { margin: 0 0 6px; }
+  .then ol { margin: 0; padding-left: 22px; }
+  .then li { margin: 6px 0; }
+  .ss { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #1f5aa6; color: #fff; font-size: 13px; line-height: 1.35; }
+  .ss u { flex: none; font-weight: 600; text-underline-offset: 2px; outline: 2px solid var(--warn-border); outline-offset: 2px; border-radius: 2px; }
+  .phone { margin-top: 18px; }
+  .phone > p:first-child { margin: 0 0 12px; font-weight: 600; }
+  .copy { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .copy .url { color: var(--subtle); font-size: 14px; overflow-wrap: anywhere; }
+  .anyway { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .phone-mode .cta, .phone-mode .hero > div > .meta:not(#copied) { display: none; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 40px; gap: 32px; }
     .grid, .req { grid-template-columns: 1fr; }
@@ -110,6 +127,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+    .then.in { animation: none; }
     .btn-primary:hover { transform: none; }
   }
 </style>
@@ -140,6 +158,29 @@
         <a class="btn btn-secondary" href="#requirements">Requirements</a>
       </div>
       <p class="meta">Version <span id="version">0.1.0</span> · 71 MB · one file, no installer · free</p>
+
+      <!-- On a phone (moment.js): the link goes to the laptop instead of 71 MB to the phone. -->
+      <div class="phone" id="phone" hidden>
+        <p>PowerMon runs on a Windows 11 laptop. Open this page there to download it.</p>
+        <div class="copy">
+          <button class="btn btn-primary" id="copy" type="button">Copy link for my PC</button>
+          <span class="url" id="url">vampxlr.github.io/powermon-download</span>
+        </div>
+        <p class="meta" id="copied" role="status"></p>
+        <a class="anyway" id="anyway" href="https://github.com/vampxlr/powermon-download/releases/latest/download/PowerMon.exe">Download anyway (71 MB)</a>
+      </div>
+
+      <!-- After the click (moment.js): what happens next, right where the eyes already are. -->
+      <div class="then" id="then" hidden role="status">
+        <p class="then-head"><strong>Downloading PowerMon.exe.</strong> Then:</p>
+        <ol>
+          <li>Open it from your Downloads.</li>
+          <li>If Windows says “Windows protected your PC”, select <strong>More info</strong>, then <strong>Run anyway</strong>.
+            <span class="ss" aria-hidden="true"><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting…</span><u>More info</u></span>
+          </li>
+          <li>PowerMon opens; there is nothing to install.</li>
+        </ol>
+      </div>
     </div>
 
     <div class="demo" role="img" aria-label="Example: the laptop drawing 12.4 watts, with a browser at 3.1 W, a code editor at 1.8 W and a background updater at 1.2 W.">
@@ -265,5 +306,6 @@
 <footer>
   <div class="wrap">PowerMon · Free download for Windows 11 · <a href="https://github.com/vampxlr/powermon-download/releases">All releases</a></div>
 </footer>
+<script type="module" src="moment.js"></script>
 </body>
 </html>
